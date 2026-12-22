@@ -11,7 +11,7 @@ import { useStore } from "../lib/store";
 import { Logo } from "./Logo";
 
 const anchors = [
-  { label: "Browse Surplus", to: "/browse" },
+  { label: "browse Surplus", to: "/browse" },
   { label: "How it Works", to: "/#how" },
   { label: "Impact", to: "/#impact" },
   { label: "Cost Estimator", to: "/#estimator" },
