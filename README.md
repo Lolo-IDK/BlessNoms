@@ -3,7 +3,7 @@
 A surplus food redistribution platform for the Klang Valley. Grocers, bakeries
 and kitchens list end-of-day surplus; community fridges, kitchens and student
 unions reserve what they can collect. Built around Bandar Sunway, with partners
-including Jaya Grocer, Tous les Jours, Cold Storage and Village Grocer.
+including Jaya Grocer, Tous les Jours, and Village Grocer.
 
 ## Stack
 
