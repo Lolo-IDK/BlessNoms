@@ -75,8 +75,8 @@ All seeded accounts use the password `blessnoms`.
 | --------- | ------------------------ | ------------------------------------- |
 | Donor     | donor@blessnoms.my       | Jaya Grocer — Sunway Pyramid          |
 | Donor     | weijian@touslesjours.my  | Tous les Jours — Sunway Pyramid       |
-| Recipient | recipient@blessnoms.my   | Sunway Community Fridge               |
-| Recipient | harish@monash.edu.my     | Monash University Malaysia Student Union |
+| Recipient | recipient@blessnoms.my   | -                                     |
+| Recipient | harish@monash.edu.my     | -                                     | 
 | Admin     | admin@blessnoms.my       | Bandar Sunway Food Rescue Network     |
 
 New registrations can be donors or recipients. Coordinator accounts are
