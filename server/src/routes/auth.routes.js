@@ -32,6 +32,13 @@ router.post("/register", async (req, res) => {
     });
   }
 
+  const phoneDigits = String(phone ?? "").replace(/\D/g, "").length;
+  if (!phone?.trim() || !/^\+?[0-9\s()-]+$/.test(phone.trim()) || phoneDigits < 8 || phoneDigits > 15) {
+    return res
+      .status(400)
+      .json({ error: "Enter a valid phone number, for example +60 12-345 6789." });
+  }
+
   const existing = await User.findOne({ email: email.trim().toLowerCase() });
   if (existing) {
     return res
@@ -46,7 +53,7 @@ router.post("/register", async (req, res) => {
     role,
     organization: orgName,
     area: area.trim(),
-    phone: phone?.trim() ?? "",
+    phone: phone.trim(),
     verified: role !== "donor",
   });
 

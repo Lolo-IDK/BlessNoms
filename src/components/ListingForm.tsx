@@ -71,8 +71,13 @@ export function ListingForm({ listing, defaultStoreId, onSubmit, onDone }: Props
     setDraft((prev) => ({ ...prev, [key]: value }));
 
   const handleSubmit = async () => {
-    setSaving(true);
     setError("");
+    if (!draft.title.trim()) return setError("Give the listing a title.");
+    if (!(draft.portions > 0)) return setError("Quantity must be more than zero.");
+    if (!draft.pickupStart || !draft.pickupEnd) {
+      return setError("Set both a pickup start and a pickup end time.");
+    }
+    setSaving(true);
     const result = await onSubmit({
       ...draft,
       price: free ? 0 : Math.max(0.5, draft.price),
@@ -95,8 +100,11 @@ export function ListingForm({ listing, defaultStoreId, onSubmit, onDone }: Props
 
   return (
     <div className="space-y-4">
+      <p className="text-[11px] text-muted">
+        Fields marked <span className="font-semibold text-clay">*</span> are required.
+      </p>
       <div>
-        <label className="label" htmlFor="listing-title">
+        <label className="label label-required" htmlFor="listing-title">
           Listing title
         </label>
         <input
@@ -123,7 +131,7 @@ export function ListingForm({ listing, defaultStoreId, onSubmit, onDone }: Props
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="label" htmlFor="listing-category">
+          <label className="label label-required" htmlFor="listing-category">
             Category
           </label>
           <select
@@ -142,7 +150,7 @@ export function ListingForm({ listing, defaultStoreId, onSubmit, onDone }: Props
           </select>
         </div>
         <div>
-          <label className="label" htmlFor="listing-store">
+          <label className="label label-required" htmlFor="listing-store">
             Pickup store
           </label>
           <select
@@ -162,7 +170,7 @@ export function ListingForm({ listing, defaultStoreId, onSubmit, onDone }: Props
 
       <div className="grid gap-4 sm:grid-cols-3">
         <div>
-          <label className="label" htmlFor="listing-portions">
+          <label className="label label-required" htmlFor="listing-portions">
             Quantity
           </label>
           <input
@@ -177,7 +185,7 @@ export function ListingForm({ listing, defaultStoreId, onSubmit, onDone }: Props
           />
         </div>
         <div>
-          <label className="label" htmlFor="listing-unit">
+          <label className="label label-required" htmlFor="listing-unit">
             Unit
           </label>
           <input
@@ -208,7 +216,7 @@ export function ListingForm({ listing, defaultStoreId, onSubmit, onDone }: Props
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
-          <label className="label" htmlFor="listing-start">
+          <label className="label label-required" htmlFor="listing-start">
             Pickup from
           </label>
           <input
@@ -220,7 +228,7 @@ export function ListingForm({ listing, defaultStoreId, onSubmit, onDone }: Props
           />
         </div>
         <div>
-          <label className="label" htmlFor="listing-end">
+          <label className="label label-required" htmlFor="listing-end">
             Pickup until
           </label>
           <input

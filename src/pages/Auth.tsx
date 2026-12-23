@@ -76,8 +76,26 @@ export function Auth() {
 
   const orgLabel = "Store or business name";
 
+  // Fields the user left empty or got wrong on the last submit attempt.
+  const [missing, setMissing] = useState<string[]>([]);
+  const fieldClass = (id: string) =>
+    missing.includes(id) ? "field border-clay ring-2 ring-clay/20" : "field";
+  const clear = (id: string) =>
+    setMissing((prev) => (prev.includes(id) ? prev.filter((item) => item !== id) : prev));
+  const validPhone = (value: string) => {
+    const digits = value.replace(/\D/g, "").length;
+    return /^\+?[0-9\s()-]+$/.test(value.trim()) && digits >= 8 && digits <= 15;
+  };
+
   const handleSignIn = async () => {
     setError("");
+    const absent = [!email.trim() && "email", !password && "password"].filter(Boolean) as string[];
+    if (absent.length) {
+      setMissing(absent);
+      setError("Please fill in all required fields (marked *).");
+      return;
+    }
+    setMissing([]);
     setBusy(true);
     try {
       const result = await signIn(email, password);
@@ -89,6 +107,29 @@ export function Auth() {
 
   const handleSignUp = async () => {
     setError("");
+    const absent = [
+      !name.trim() && "name",
+      !phone.trim() && "phone",
+      role === "donor" && !organization.trim() && "organization",
+      !email.trim() && "signup-email",
+      !password && "signup-password",
+    ].filter(Boolean) as string[];
+    if (absent.length) {
+      setMissing(absent);
+      setError("Please fill in all required fields (marked *).");
+      return;
+    }
+    if (!validPhone(phone)) {
+      setMissing(["phone"]);
+      setError("Enter a valid phone number, for example +60 12-345 6789.");
+      return;
+    }
+    if (password.length < 8) {
+      setMissing(["signup-password"]);
+      setError("Choose a password with at least 8 characters.");
+      return;
+    }
+    setMissing([]);
     setBusy(true);
     try {
       const result = await signUp({
@@ -197,30 +238,32 @@ export function Auth() {
         {mode === "signin" ? (
           <div className="mt-6 space-y-4">
             <div>
-              <label className="label" htmlFor="email">
+              <label className="label label-required" htmlFor="email">
                 Email
               </label>
               <input
                 id="email"
                 type="email"
                 autoComplete="email"
-                className="field"
+                className={fieldClass("email")}
+                aria-required="true"
                 value={email}
-                onChange={(event) => setEmail(event.target.value)}
+                onChange={(event) => { setEmail(event.target.value); clear("email"); }}
                 placeholder="you@organisation.my"
               />
             </div>
             <div>
-              <label className="label" htmlFor="password">
+              <label className="label label-required" htmlFor="password">
                 Password
               </label>
               <input
                 id="password"
                 type="password"
                 autoComplete="current-password"
-                className="field"
+                className={fieldClass("password")}
+                aria-required="true"
                 value={password}
-                onChange={(event) => setPassword(event.target.value)}
+                onChange={(event) => { setPassword(event.target.value); clear("password"); }}
                 placeholder="••••••••"
                 onKeyDown={(event) => {
                   if (event.key === "Enter") handleSignIn();
@@ -307,26 +350,28 @@ export function Auth() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="label" htmlFor="name">
+                <label className="label label-required" htmlFor="name">
                   Full name
                 </label>
                 <input
                   id="name"
-                  className="field"
+                  className={fieldClass("name")}
+                aria-required="true"
                   value={name}
-                  onChange={(event) => setName(event.target.value)}
+                  onChange={(event) => { setName(event.target.value); clear("name"); }}
                   placeholder="Aisyah Rahman"
                 />
               </div>
               <div>
-                <label className="label" htmlFor="phone">
+                <label className="label label-required" htmlFor="phone">
                   Phone
                 </label>
                 <input
                   id="phone"
-                  className="field"
+                  className={fieldClass("phone")}
+                aria-required="true"
                   value={phone}
-                  onChange={(event) => setPhone(event.target.value)}
+                  onChange={(event) => { setPhone(event.target.value); clear("phone"); }}
                   placeholder="+60 12-345 6789"
                 />
               </div>
@@ -334,14 +379,15 @@ export function Auth() {
 
             {role === "donor" && (
               <div>
-                <label className="label" htmlFor="organization">
+                <label className="label label-required" htmlFor="organization">
                   {orgLabel}
                 </label>
                 <input
                   id="organization"
-                  className="field"
+                  className={fieldClass("organization")}
+                aria-required="true"
                   value={organization}
-                  onChange={(event) => setOrganization(event.target.value)}
+                  onChange={(event) => { setOrganization(event.target.value); clear("organization"); }}
                   placeholder="Jaya Grocer — Sunway Pyramid"
                 />
               </div>
@@ -349,20 +395,21 @@ export function Auth() {
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="label" htmlFor="signup-email">
+                <label className="label label-required" htmlFor="signup-email">
                   Email
                 </label>
                 <input
                   id="signup-email"
                   type="email"
-                  className="field"
+                  className={fieldClass("signup-email")}
+                aria-required="true"
                   value={email}
-                  onChange={(event) => setEmail(event.target.value)}
+                  onChange={(event) => { setEmail(event.target.value); clear("signup-email"); }}
                   placeholder="you@organisation.my"
                 />
               </div>
               <div>
-                <label className="label" htmlFor="signup-area">
+                <label className="label label-required" htmlFor="signup-area">
                   Primary area
                 </label>
                 <select
@@ -381,19 +428,24 @@ export function Auth() {
             </div>
 
             <div>
-              <label className="label" htmlFor="signup-password">
+              <label className="label label-required" htmlFor="signup-password">
                 Password
               </label>
               <input
                 id="signup-password"
                 type="password"
                 autoComplete="new-password"
-                className="field"
+                className={fieldClass("signup-password")}
+                aria-required="true"
                 value={password}
-                onChange={(event) => setPassword(event.target.value)}
+                onChange={(event) => { setPassword(event.target.value); clear("signup-password"); }}
                 placeholder="At least 8 characters"
               />
             </div>
+
+            <p className="text-[11px] text-muted">
+              Fields marked <span className="font-semibold text-clay">*</span> are required.
+            </p>
 
             <p className="rounded-xl bg-sand/60 px-3 py-2.5 text-[11px] leading-relaxed text-muted">
               Your phone number and exact pickup address are visible only to
