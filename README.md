@@ -3,7 +3,7 @@
 A surplus food redistribution platform for the Klang Valley. Grocers, bakeries
 and kitchens list end-of-day surplus; community fridges, kitchens and student
 unions reserve what they can collect. Built around Bandar Sunway, with partners
-including Jaya Grocer, Tous les Jours, Cold Storage and Village Grocer.
+including Jaya Grocer, Tous les Jours, and Village Grocer.
 
 ## Stack
 
@@ -75,8 +75,8 @@ All seeded accounts use the password `blessnoms`.
 | --------- | ------------------------ | ------------------------------------- |
 | Donor     | donor@blessnoms.my       | Jaya Grocer — Sunway Pyramid          |
 | Donor     | weijian@touslesjours.my  | Tous les Jours — Sunway Pyramid       |
-| Recipient | recipient@blessnoms.my   | Sunway Community Fridge               |
-| Recipient | harish@monash.edu.my     | Monash University Malaysia Student Union |
+| Recipient | recipient@blessnoms.my   | -                                     |
+| Recipient | harish@monash.edu.my     | -                                     | 
 | Admin     | admin@blessnoms.my       | Bandar Sunway Food Rescue Network     |
 
 New registrations can be donors or recipients. Coordinator accounts are
