@@ -152,15 +152,6 @@ export function Auth() {
                 </p>
               </div>
             ))}
-            <div className="mt-6 rounded-2xl bg-cream/10 p-4">
-              <p className="text-xs italic leading-relaxed text-cream/75">
-                “Tuesday's bread run used to be a phone tree between three shops.
-                Now I know exactly what's waiting.”
-              </p>
-              <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-cream/45">
-                Nurul Izzah · Sunway Community Fridge
-              </p>
-            </div>
           </div>
         </div>
       </div>

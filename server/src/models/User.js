@@ -26,4 +26,8 @@ const userSchema = new mongoose.Schema(
   { timestamps: true },
 );
 
+userSchema.pre("validate", function () {
+  if (!this.organization && this.name) this.organization = this.name;
+});
+
 module.exports = mongoose.model("User", userSchema);
