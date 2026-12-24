@@ -41,7 +41,7 @@ const demoAccounts = [
   {
     label: "Demo recipient",
     email: "recipient@blessnoms.my",
-    note: "Sunway Community Fridge",
+    note: "Student/Low-Income Household",
   },
   {
     label: "Demo admin",
