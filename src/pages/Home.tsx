@@ -337,7 +337,7 @@ export function Home() {
                 to="/signin?mode=signup&role=recipient"
                 className="inline-flex items-center justify-center gap-2 rounded-full border border-cream/30 px-5 py-3 text-sm font-semibold text-cream transition hover:bg-cream/10"
               >
-                Register your organisation
+                Register as a recipient <ArrowRight size={13} />
               </Link>
             </div>
           </div>
